@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tobacco.mapper.CabinetMapper">
+
+    <select id="selectList" resultType="com.example.tobacco.entity.Cabinet">
+        SELECT id, cabinet_group_id, cabinet_code, cabinet_name, seq_no, enabled, created_at, updated_at
+        FROM cabinet
+        <where>
+            <if test="cabinetGroupId != null">
+                AND cabinet_group_id = #{cabinetGroupId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (cabinet_code LIKE CONCAT('%', #{keyword}, '%') OR cabinet_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY cabinet_group_id ASC, seq_no ASC
+    </select>
+
+    <select id="selectById" resultType="com.example.tobacco.entity.Cabinet">
+        SELECT id, cabinet_group_id, cabinet_code, cabinet_name, seq_no, enabled, created_at, updated_at
+        FROM cabinet
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.example.tobacco.entity.Cabinet" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO cabinet (cabinet_group_id, cabinet_code, cabinet_name, seq_no, enabled)
+        VALUES (#{cabinetGroupId}, #{cabinetCode}, #{cabinetName}, #{seqNo}, COALESCE(#{enabled}, 1))
+    </insert>
+
+    <update id="updateById" parameterType="com.example.tobacco.entity.Cabinet">
+        UPDATE cabinet
+        <set>
+            <if test="cabinetGroupId != null">cabinet_group_id = #{cabinetGroupId},</if>
+            <if test="cabinetCode != null">cabinet_code = #{cabinetCode},</if>
+            <if test="cabinetName != null">cabinet_name = #{cabinetName},</if>
+            <if test="seqNo != null">seq_no = #{seqNo},</if>
+            <if test="enabled != null">enabled = #{enabled},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM cabinet WHERE id = #{id}
+    </delete>
+</mapper>

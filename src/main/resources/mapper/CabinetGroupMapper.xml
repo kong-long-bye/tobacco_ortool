@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tobacco.mapper.CabinetGroupMapper">
+
+    <select id="selectList" resultType="com.example.tobacco.entity.CabinetGroup">
+        SELECT id, group_code, cabinet_type_id, fixed_output_line_id, capacity_kg,
+               single_batch_per_cabinet, allow_split, allow_multi_batch_in_group,
+               direction_lock_enabled, direction_lock_trigger, direction_unlock_condition,
+               in_speed_kg_min, out_speed_kg_min, feeder_speed_kg_min,
+               clear_time_min, need_cleaning, can_supply_feeder,
+               enabled, remark, created_at, updated_at
+        FROM cabinet_group
+        <where>
+            <if test="cabinetTypeId != null">
+                AND cabinet_type_id = #{cabinetTypeId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND group_code LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectById" resultType="com.example.tobacco.entity.CabinetGroup">
+        SELECT id, group_code, cabinet_type_id, fixed_output_line_id, capacity_kg,
+               single_batch_per_cabinet, allow_split, allow_multi_batch_in_group,
+               direction_lock_enabled, direction_lock_trigger, direction_unlock_condition,
+               in_speed_kg_min, out_speed_kg_min, feeder_speed_kg_min,
+               clear_time_min, need_cleaning, can_supply_feeder,
+               enabled, remark, created_at, updated_at
+        FROM cabinet_group
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.example.tobacco.entity.CabinetGroup" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO cabinet_group
+        (group_code, cabinet_type_id, fixed_output_line_id, capacity_kg,
+         single_batch_per_cabinet, allow_split, allow_multi_batch_in_group,
+         direction_lock_enabled, direction_lock_trigger, direction_unlock_condition,
+         in_speed_kg_min, out_speed_kg_min, feeder_speed_kg_min,
+         clear_time_min, need_cleaning, can_supply_feeder, enabled, remark)
+        VALUES
+        (#{groupCode}, #{cabinetTypeId}, #{fixedOutputLineId}, #{capacityKg},
+         COALESCE(#{singleBatchPerCabinet}, 1), COALESCE(#{allowSplit}, 0), COALESCE(#{allowMultiBatchInGroup}, 0),
+         COALESCE(#{directionLockEnabled}, 0), COALESCE(#{directionLockTrigger}, 'NONE'), COALESCE(#{directionUnlockCondition}, 'NONE'),
+         #{inSpeedKgMin}, #{outSpeedKgMin}, #{feederSpeedKgMin},
+         COALESCE(#{clearTimeMin}, 0), COALESCE(#{needCleaning}, 0), COALESCE(#{canSupplyFeeder}, 0), COALESCE(#{enabled}, 1), #{remark})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.tobacco.entity.CabinetGroup">
+        UPDATE cabinet_group
+        <set>
+            <if test="groupCode != null">group_code = #{groupCode},</if>
+            <if test="cabinetTypeId != null">cabinet_type_id = #{cabinetTypeId},</if>
+            <if test="fixedOutputLineId != null">fixed_output_line_id = #{fixedOutputLineId},</if>
+            <if test="capacityKg != null">capacity_kg = #{capacityKg},</if>
+            <if test="singleBatchPerCabinet != null">single_batch_per_cabinet = #{singleBatchPerCabinet},</if>
+            <if test="allowSplit != null">allow_split = #{allowSplit},</if>
+            <if test="allowMultiBatchInGroup != null">allow_multi_batch_in_group = #{allowMultiBatchInGroup},</if>
+            <if test="directionLockEnabled != null">direction_lock_enabled = #{directionLockEnabled},</if>
+            <if test="directionLockTrigger != null">direction_lock_trigger = #{directionLockTrigger},</if>
+            <if test="directionUnlockCondition != null">direction_unlock_condition = #{directionUnlockCondition},</if>
+            <if test="inSpeedKgMin != null">in_speed_kg_min = #{inSpeedKgMin},</if>
+            <if test="outSpeedKgMin != null">out_speed_kg_min = #{outSpeedKgMin},</if>
+            <if test="feederSpeedKgMin != null">feeder_speed_kg_min = #{feederSpeedKgMin},</if>
+            <if test="clearTimeMin != null">clear_time_min = #{clearTimeMin},</if>
+            <if test="needCleaning != null">need_cleaning = #{needCleaning},</if>
+            <if test="canSupplyFeeder != null">can_supply_feeder = #{canSupplyFeeder},</if>
+            <if test="enabled != null">enabled = #{enabled},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM cabinet_group WHERE id = #{id}
+    </delete>
+</mapper>

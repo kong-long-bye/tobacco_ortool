@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tobacco.mapper.ProductionBatchMapper">
+
+    <select id="selectList" resultType="com.example.tobacco.entity.ProductionBatch">
+        SELECT id, batch_no, quantity_kg, brand_name, route_mode, status, remark, created_at, updated_at
+        FROM production_batch
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (batch_no LIKE CONCAT('%', #{keyword}, '%') OR brand_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectById" resultType="com.example.tobacco.entity.ProductionBatch">
+        SELECT id, batch_no, quantity_kg, brand_name, route_mode, status, remark, created_at, updated_at
+        FROM production_batch
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.example.tobacco.entity.ProductionBatch" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO production_batch (batch_no, quantity_kg, brand_name, route_mode, status, remark)
+        VALUES (#{batchNo}, #{quantityKg}, #{brandName}, COALESCE(#{routeMode}, 'AB_ALLOWED'), COALESCE(#{status}, 'NEW'), #{remark})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.tobacco.entity.ProductionBatch">
+        UPDATE production_batch
+        <set>
+            <if test="batchNo != null">batch_no = #{batchNo},</if>
+            <if test="quantityKg != null">quantity_kg = #{quantityKg},</if>
+            <if test="brandName != null">brand_name = #{brandName},</if>
+            <if test="routeMode != null">route_mode = #{routeMode},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM production_batch WHERE id = #{id}
+    </delete>
+</mapper>

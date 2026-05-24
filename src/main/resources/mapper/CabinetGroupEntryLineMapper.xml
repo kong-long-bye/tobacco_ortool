@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tobacco.mapper.CabinetGroupEntryLineMapper">
+
+    <select id="selectList" resultType="com.example.tobacco.entity.CabinetGroupEntryLine">
+        SELECT id, cabinet_group_id, line_id
+        FROM cabinet_group_entry_line
+        <where>
+            <if test="cabinetGroupId != null">
+                AND cabinet_group_id = #{cabinetGroupId}
+            </if>
+        </where>
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectById" resultType="com.example.tobacco.entity.CabinetGroupEntryLine">
+        SELECT id, cabinet_group_id, line_id
+        FROM cabinet_group_entry_line
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.example.tobacco.entity.CabinetGroupEntryLine" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO cabinet_group_entry_line (cabinet_group_id, line_id)
+        VALUES (#{cabinetGroupId}, #{lineId})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.tobacco.entity.CabinetGroupEntryLine">
+        UPDATE cabinet_group_entry_line
+        <set>
+            <if test="cabinetGroupId != null">cabinet_group_id = #{cabinetGroupId},</if>
+            <if test="lineId != null">line_id = #{lineId},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM cabinet_group_entry_line WHERE id = #{id}
+    </delete>
+</mapper>

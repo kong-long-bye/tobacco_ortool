@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tobacco.mapper.SchedulePlanMapper">
+
+    <insert id="insert" parameterType="com.example.tobacco.entity.SchedulePlan" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO schedule_plan (plan_name, plan_start_time, plan_end_time, status, objective_value, solver_status, solve_time_millis, remark)
+        VALUES (#{planName}, #{planStartTime}, #{planEndTime}, COALESCE(#{status}, 'DRAFT'), #{objectiveValue}, #{solverStatus}, #{solveTimeMillis}, #{remark})
+    </insert>
+
+    <select id="selectList" resultType="com.example.tobacco.entity.SchedulePlan">
+        SELECT id, plan_name, plan_start_time, plan_end_time, status, objective_value, solver_status, solve_time_millis, remark, created_at, updated_at
+        FROM schedule_plan
+        ORDER BY created_at DESC, id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.tobacco.entity.SchedulePlan">
+        SELECT id, plan_name, plan_start_time, plan_end_time, status, objective_value, solver_status, solve_time_millis, remark, created_at, updated_at
+        FROM schedule_plan
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByIdForUpdate" resultType="com.example.tobacco.entity.SchedulePlan">
+        SELECT id, plan_name, plan_start_time, plan_end_time, status, objective_value, solver_status, solve_time_millis, remark, created_at, updated_at
+        FROM schedule_plan
+        WHERE id = #{id}
+        FOR UPDATE
+    </select>
+
+    <update id="updateStatus">
+        UPDATE schedule_plan
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateGeneratedResult" parameterType="com.example.tobacco.entity.SchedulePlan">
+        UPDATE schedule_plan
+        SET status = #{status},
+            plan_end_time = #{planEndTime},
+            objective_value = #{objectiveValue},
+            solver_status = #{solverStatus},
+            solve_time_millis = #{solveTimeMillis},
+            remark = #{remark}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM schedule_plan
+        WHERE id = #{id}
+    </delete>
+</mapper>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tobacco.mapper.BatchCabinetRuleMapper">
+
+    <select id="selectList" resultType="com.example.tobacco.entity.BatchCabinetRule">
+        SELECT id, batch_id, cabinet_type_id, required, min_stay_min, standard_stay_min,
+               max_stay_min, allow_early_out, time_start_point, time_end_point
+        FROM batch_cabinet_rule
+        <where>
+            <if test="batchId != null">
+                AND batch_id = #{batchId}
+            </if>
+            <if test="cabinetTypeId != null">
+                AND cabinet_type_id = #{cabinetTypeId}
+            </if>
+        </where>
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectById" resultType="com.example.tobacco.entity.BatchCabinetRule">
+        SELECT id, batch_id, cabinet_type_id, required, min_stay_min, standard_stay_min,
+               max_stay_min, allow_early_out, time_start_point, time_end_point
+        FROM batch_cabinet_rule
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.example.tobacco.entity.BatchCabinetRule" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO batch_cabinet_rule
+        (batch_id, cabinet_type_id, required, min_stay_min, standard_stay_min, max_stay_min,
+         allow_early_out, time_start_point, time_end_point)
+        VALUES
+        (#{batchId}, #{cabinetTypeId}, COALESCE(#{required}, 1), #{minStayMin}, #{standardStayMin}, #{maxStayMin},
+         COALESCE(#{allowEarlyOut}, 0), COALESCE(#{timeStartPoint}, '入柜完成时'), COALESCE(#{timeEndPoint}, '开始出柜时'))
+    </insert>
+
+    <update id="updateById" parameterType="com.example.tobacco.entity.BatchCabinetRule">
+        UPDATE batch_cabinet_rule
+        <set>
+            <if test="batchId != null">batch_id = #{batchId},</if>
+            <if test="cabinetTypeId != null">cabinet_type_id = #{cabinetTypeId},</if>
+            <if test="required != null">required = #{required},</if>
+            <if test="minStayMin != null">min_stay_min = #{minStayMin},</if>
+            <if test="standardStayMin != null">standard_stay_min = #{standardStayMin},</if>
+            <if test="maxStayMin != null">max_stay_min = #{maxStayMin},</if>
+            <if test="allowEarlyOut != null">allow_early_out = #{allowEarlyOut},</if>
+            <if test="timeStartPoint != null">time_start_point = #{timeStartPoint},</if>
+            <if test="timeEndPoint != null">time_end_point = #{timeEndPoint},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM batch_cabinet_rule WHERE id = #{id}
+    </delete>
+</mapper>

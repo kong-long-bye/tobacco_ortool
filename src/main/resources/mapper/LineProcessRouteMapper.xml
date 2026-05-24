@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tobacco.mapper.LineProcessRouteMapper">
+
+    <select id="selectList" resultType="com.example.tobacco.entity.LineProcessRoute">
+        SELECT id, line_id, seq_no, step_id, cabinet_type_id, capacity_kg_per_hour, capacity_desc,
+               enabled, created_at, updated_at
+        FROM line_process_route
+        <where>
+            <if test="lineId != null">
+                AND line_id = #{lineId}
+            </if>
+        </where>
+        ORDER BY line_id ASC, seq_no ASC
+    </select>
+
+    <select id="selectById" resultType="com.example.tobacco.entity.LineProcessRoute">
+        SELECT id, line_id, seq_no, step_id, cabinet_type_id, capacity_kg_per_hour, capacity_desc,
+               enabled, created_at, updated_at
+        FROM line_process_route
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.example.tobacco.entity.LineProcessRoute" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO line_process_route
+        (line_id, seq_no, step_id, cabinet_type_id, capacity_kg_per_hour, capacity_desc, enabled)
+        VALUES
+        (#{lineId}, #{seqNo}, #{stepId}, #{cabinetTypeId}, #{capacityKgPerHour}, #{capacityDesc}, COALESCE(#{enabled}, 1))
+    </insert>
+
+    <update id="updateById" parameterType="com.example.tobacco.entity.LineProcessRoute">
+        UPDATE line_process_route
+        <set>
+            <if test="lineId != null">line_id = #{lineId},</if>
+            <if test="seqNo != null">seq_no = #{seqNo},</if>
+            <if test="stepId != null">step_id = #{stepId},</if>
+            <if test="cabinetTypeId != null">cabinet_type_id = #{cabinetTypeId},</if>
+            <if test="capacityKgPerHour != null">capacity_kg_per_hour = #{capacityKgPerHour},</if>
+            <if test="capacityDesc != null">capacity_desc = #{capacityDesc},</if>
+            <if test="enabled != null">enabled = #{enabled},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM line_process_route WHERE id = #{id}
+    </delete>
+</mapper>

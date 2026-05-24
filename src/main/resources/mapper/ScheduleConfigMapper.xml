@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.tobacco.mapper.ScheduleConfigMapper">
+
+    <select id="selectRouteStepViews" resultType="com.example.tobacco.schedule.model.RouteStepView">
+        SELECT
+            r.id AS route_id,
+            r.line_id,
+            l.line_code,
+            l.line_name,
+            r.seq_no,
+            r.step_id,
+            ps.step_code,
+            ps.step_name,
+            ps.step_type,
+            r.cabinet_type_id,
+            ct.type_code AS cabinet_type_code,
+            ct.type_name AS cabinet_type_name,
+            r.capacity_kg_per_hour
+        FROM line_process_route r
+        JOIN production_line l ON l.id = r.line_id
+        JOIN process_step ps ON ps.id = r.step_id
+        LEFT JOIN cabinet_type ct ON ct.id = r.cabinet_type_id
+        WHERE r.enabled = 1 AND l.enabled = 1 AND ps.enabled = 1
+        ORDER BY l.line_code ASC, r.seq_no ASC, r.id ASC
+    </select>
+
+    <select id="selectBatchesByIds" resultType="com.example.tobacco.entity.ProductionBatch">
+        SELECT id, batch_no, quantity_kg, brand_name, route_mode, status, remark, created_at, updated_at
+        FROM production_batch
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectBatchesByIdsForUpdate" resultType="com.example.tobacco.entity.ProductionBatch">
+        SELECT id, batch_no, quantity_kg, brand_name, route_mode, status, remark, created_at, updated_at
+        FROM production_batch
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY id ASC
+        FOR UPDATE
+    </select>
+
+    <select id="selectPendingBatches" resultType="com.example.tobacco.entity.ProductionBatch">
+        SELECT id, batch_no, quantity_kg, brand_name, route_mode, status, remark, created_at, updated_at
+        FROM production_batch
+        WHERE status = 'NEW'
+        ORDER BY created_at ASC, id ASC
+    </select>
+
+    <select id="selectPendingBatchesForUpdate" resultType="com.example.tobacco.entity.ProductionBatch">
+        SELECT id, batch_no, quantity_kg, brand_name, route_mode, status, remark, created_at, updated_at
+        FROM production_batch
+        WHERE status = 'NEW'
+        ORDER BY created_at ASC, id ASC
+        FOR UPDATE
+    </select>
+
+    <update id="updateBatchStatus">
+        UPDATE production_batch
+        SET status = #{status}
+        WHERE id = #{batchId}
+    </update>
+
+    <update id="updateBatchStatusByIds">
+        UPDATE production_batch
+        SET status = #{status}
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+</mapper>
